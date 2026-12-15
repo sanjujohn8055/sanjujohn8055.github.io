@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sanju John portfolio</title>
+<meta name="claude:search" content="A one-page developer portfolio for a junior software developer. It features a Python data pipeline project that turns social media comments into a SQLite database, enriches them with openFDA side-effect data and labels them with a local LLM, shown with bar charts and a pipeline diagram. Dark navy design with about, skills, projects and contact sections, ready for GitHub Pages.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@500;800&family=Red+Hat+Text:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0b1433;--deep:#070d24;--panel:#121d45;--line:#26346e;--ink:#eef1ff;--mute:#aab3d9;--blue:#3b4fd8;--teal:#4fc1c6;--sun:#f7e463;--red:#e8452c}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.05;margin:0}
+h1{font-weight:800;font-size:clamp(38px,6vw,64px)}
+h2{font-weight:800;font-size:clamp(30px,4vw,44px);margin-bottom:18px}
+h3{font-weight:800;font-size:21px;margin-bottom:6px}
+p{margin:0 0 14px;max-width:68ch}
+a{color:var(--teal)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;padding:0 max(5vw,16px);z-index:5;background:color-mix(in srgb,var(--deep) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav .in{display:flex;align-items:center;gap:6px 22px;flex-wrap:wrap;padding:12px 0}
+nav b{font-family:"Red Hat Display";font-weight:800;font-size:19px;margin-right:auto}
+nav .links{display:flex;gap:20px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-weight:500;padding:8px 0}
+nav a:hover{color:var(--sun)}
+.hero{background:var(--deep)}
+.hero .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:40px;align-items:center}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--mute);margin-top:18px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--sun);color:#0b1433}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--line)}
+.blank{display:inline-block;border:1.5px dashed var(--sun);color:var(--sun);border-radius:6px;padding:1px 8px;font-size:.92em}
+.pipe{width:100%;height:auto;display:block}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0;padding:0;list-style:none}
+.tags li{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:14px}
+.feat{background:var(--bg)}
+.grid2{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px}
+.figs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;margin:26px 0 34px;background:var(--line);border:2px solid var(--line);border-radius:14px;overflow:hidden}
+.figs div{background:var(--panel);padding:18px}
+.figs strong{display:block;font-family:"Red Hat Display";font-weight:800;font-size:clamp(28px,3.4vw,42px);line-height:1}
+.figs span{color:var(--mute);font-size:14px}
+.figs .hot strong{color:var(--sun)}
+.chart{background:var(--panel);border-radius:14px;padding:22px;margin-bottom:18px}
+.row{display:grid;grid-template-columns:9.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;margin:8px 0;font-size:15px}
+.row .tr{background:var(--deep);border-radius:6px;height:22px;overflow:hidden}
+.row .bar{height:100%;border-radius:6px}
+.row em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.stackbar{display:flex;height:34px;border-radius:8px;overflow:hidden;margin:12px 0 10px}
+.stackbar div{display:flex;align-items:center;justify-content:center;font-weight:700;font-size:14px;color:#0b1433;white-space:nowrap;overflow:hidden}
+.key{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute)}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.note{font-size:14px;color:var(--mute)}
+ul.lst{padding-left:1.1em;margin:0 0 14px}ul.lst li{margin:6px 0}
+.skills{background:var(--deep)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:22px}
+.contact{background:var(--blue)}
+.contact a{color:#fff}
+.contact .blank{border-color:#fff;color:#fff}
+.contact dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:10px 24px;font-size:18px;margin:0}
+.contact dt{font-weight:700}
+.contact dd{margin:0}
+footer{background:var(--deep);color:var(--mute);font-size:14px}
+@media(max-width:860px){.hero .in,.grid2{grid-template-columns:minmax(0,1fr)}.cols{grid-template-columns:minmax(0,1fr)}.figs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.row{grid-template-columns:7.5em minmax(0,1fr) 3em;font-size:14px}nav .links{width:100%;display:flex;gap:18px;overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<nav><div class="in"><b>Sanju John</b><span class="links"><a href="#about">About</a> <a href="#project">Project</a> <a href="#skills">Skills</a> <a href="#contact">Contact</a> <a href="https://github.com/sanjujohn8055">GitHub</a> <a href="https://www.linkedin.com/in/sanju-john-aa1319200/">LinkedIn</a></span></div></nav>
+
+<header class="hero band" id="about"><div class="in">
+  <div>
+    <h1>Sanju John, Junior Software Developer</h1>
+    <p class="lede">I build small, reliable data tools in Python: clean the messy data, store it properly, add an AI step where it helps, and show the result so people can act on it.</p>
+    <p>I am based in Berlin and studying for an M.Sc. in Computer Science at IU International University of Applied Sciences, after a B.Tech in Computer Science at IIIT Dharwad. I have also built a Berlin to Hamburg railway corridor analysis system with React, TypeScript and Power BI, and worked with blockchain smart contracts.</p>
+    <div class="btns">
+      <a class="btn" href="#project">See the featured project</a>
+      <a class="btn alt" href="https://github.com/sanjujohn8055">GitHub profile</a>
+    </div>
+  </div>
+  <svg class="pipe" viewBox="0 0 560 420" role="img" aria-label="Diagram of the comment insights pipeline: CSV exports go into SQLite, are enriched with openFDA data, labelled by a local LLM and shown in a web report">
+    <defs>
+      <linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4fc1c6"/><stop offset="1" stop-color="#3b4fd8"/></linearGradient>
+      <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f7e463"/><stop offset="1" stop-color="#f0b53a"/></linearGradient>
+    </defs>
+    <g fill="none" stroke-linecap="round">
+      <path id="p" d="M118 80 C 170 80, 180 70, 225 70 M335 70 C 420 70, 450 110, 470 160 M455 270 C 420 320, 380 340, 320 340 M195 340 C 170 340, 160 340, 140 340" stroke="#26346e" stroke-width="10"/>
+      <path d="M118 80 C 170 80, 180 70, 225 70 M335 70 C 420 70, 450 110, 470 160 M455 270 C 420 320, 380 340, 320 340 M195 340 C 170 340, 160 340, 140 340" stroke="#4fc1c6" stroke-width="2.5" stroke-dasharray="2 10"/>
+    </g>
+    <g transform="translate(18 26)">
+      <rect x="14" y="-12" width="86" height="104" rx="8" fill="#1a2760"/>
+      <rect x="7" y="-6" width="86" height="104" rx="8" fill="#22307a"/>
+      <rect width="86" height="104" rx="8" fill="#eef1ff"/>
+      <path d="M0 8a8 8 0 0 1 8-8h70a8 8 0 0 1 8 8v14H0z" fill="#3b4fd8"/>
+      <g fill="#aab3d9"><rect x="10" y="32" width="66" height="6" rx="3"/><rect x="10" y="46" width="50" height="6" rx="3"/><rect x="10" y="60" width="60" height="6" rx="3"/><rect x="10" y="74" width="40" height="6" rx="3"/></g>
+      <text x="43" y="15" text-anchor="middle" font-size="12" font-weight="700" fill="#fff" font-family="Red Hat Text">CSV</text>
+    </g>
+    <text x="61" y="156" text-anchor="middle" font-size="14" fill="#eef1ff" font-family="Red Hat Text" font-weight="500">2 deliveries</text>
+    <g transform="translate(230 18)">
+      <ellipse cx="50" cy="98" rx="54" ry="14" fill="#070d24" opacity=".7"/>
+      <path d="M0 18 v68 a50 14 0 0 0 100 0 v-68z" fill="url(#g1)"/>
+      <path d="M62 31 v68 a50 14 0 0 0 38 -13 v-68z" fill="#0b1433" opacity=".22"/>
+      <ellipse cx="50" cy="18" rx="50" ry="14" fill="#8fe3e6"/>
+      <path d="M0 42 a50 14 0 0 0 100 0 M0 64 a50 14 0 0 0 100 0" fill="none" stroke="#0b1433" stroke-opacity=".35" stroke-width="2"/>
+    </g>
+    <text x="280" y="146" text-anchor="middle" font-size="14" fill="#eef1ff" font-family="Red Hat Text" font-weight="500">SQLite database</text>
+    <g transform="translate(422 160)">
+      <circle cx="46" cy="52" r="50" fill="#121d45" stroke="#4fc1c6" stroke-width="3"/>
+      <g transform="rotate(-35 46 52)">
+        <rect x="18" y="38" width="56" height="28" rx="14" fill="#eef1ff"/>
+        <path d="M32 38h14v28H32a14 14 0 0 1 0-28z" fill="#e8452c"/>
+        <rect x="24" y="42" width="40" height="5" rx="2.5" fill="#fff" opacity=".6"/>
+      </g>
+    </g>
+    <text x="412" y="216" text-anchor="end" font-size="14" fill="#eef1ff" font-family="Red Hat Text" font-weight="500">openFDA API</text>
+    <g transform="translate(205 300)">
+      <g stroke="#f7e463" stroke-width="4" stroke-linecap="round"><path d="M22 -6v-8M40 -6v-8M58 -6v-8M78 -6v-8M22 86v8M40 86v8M58 86v8M78 86v8"/></g>
+      <rect width="100" height="80" rx="12" fill="url(#g2)"/>
+      <rect x="10" y="10" width="80" height="60" rx="8" fill="#0b1433" opacity=".15"/>
+      <text x="50" y="47" text-anchor="middle" font-size="18" font-weight="800" fill="#0b1433" font-family="Red Hat Display">LLM</text>
+    </g>
+    <text x="255" y="414" text-anchor="middle" font-size="14" fill="#eef1ff" font-family="Red Hat Text" font-weight="500">labels each comment</text>
+    <g transform="translate(14 286)">
+      <rect width="124" height="88" rx="8" fill="#eef1ff"/>
+      <rect x="6" y="6" width="112" height="76" rx="4" fill="#121d45"/>
+      <rect x="16" y="52" width="14" height="22" fill="#4fc1c6"/><rect x="36" y="34" width="14" height="40" fill="#4fc1c6"/><rect x="56" y="58" width="14" height="16" fill="#e8452c"/><rect x="76" y="44" width="14" height="30" fill="#3b4fd8"/><rect x="96" y="22" width="14" height="52" fill="#f7e463"/>
+      <rect x="46" y="88" width="32" height="10" fill="#aab3d9"/><rect x="30" y="98" width="64" height="6" rx="3" fill="#aab3d9"/>
+    </g>
+    <text x="76" y="414" text-anchor="middle" font-size="14" fill="#eef1ff" font-family="Red Hat Text" font-weight="500">web report</text>
+  </svg>
+</div></header>
+
+<section class="feat band" id="project"><div class="in">
+  <h2>Featured project: campaign comment insights</h2>
+  <div class="grid2">
+    <div>
+      <p>A case study for a junior developer role at WEFRA LIFE. A pharma brand (fictional) gets messy social media exports for three products. The task: turn them into a clean database, add official side-effect data, label every comment with an LLM, and show the results to a non-technical team.</p>
+      <p>The most important rule: a comment that might describe a side effect must never be missed, so it can go to the safety team.</p>
+      <ul class="tags"><li>Python, standard library only</li><li>SQLite</li><li>openFDA REST API</li><li>Ollama, qwen2.5:3b</li><li>HTML report</li><li>unittest</li></ul>
+      <div class="btns">
+        <a class="btn" href="https://github.com/sanjujohn8055/WEFRA">Code on GitHub</a>
+        <a class="btn alt" href="https://github.com/sanjujohn8055/WEFRA/blob/main/AI_LOG.md">How I used AI</a>
+      </div>
+    </div>
+    <div>
+      <h3>How it works</h3>
+      <ul class="lst">
+        <li><b>Load and clean.</b> One command per delivery folder. Dates, numbers and IDs in mixed formats are normalised, and 298 data problems are logged instead of silently dropped.</li>
+        <li><b>Re-runnable.</b> Delivery 2 updated 434 rows and added 514 comments; re-running the same folder changes nothing.</li>
+        <li><b>Enrich.</b> Top reported side effects per active ingredient from openFDA, to compare with what people say online.</li>
+        <li><b>Label.</b> Topic, sentiment, side-effect flag and a reason for each comment. A keyword safety net and fail-safe flag back up the model, and results are cached so re-runs are free.</li>
+        <li><b>Check.</b> Compared with 20 comments labelled by the team, and unit tests for the cleaning rules.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="figs">
+    <div><strong>3,464</strong><span>comments labelled</span></div>
+    <div class="hot"><strong>491</strong><span>flagged for safety review</span></div>
+    <div class="hot"><strong>0</strong><span>side effects missed in the labelled sample</span></div>
+    <div><strong>95%</strong><span>agreement with the team on the side-effect flag</span></div>
+  </div>
+
+  <div class="grid2">
+    <div class="chart">
+      <h3>What people talk about</h3>
+      <p class="note">Topic of each comment, as labelled by the pipeline</p>
+      <div id="topics"></div>
+    </div>
+    <div>
+      <div class="chart">
+        <h3>Mostly positive, but one in seven needs a safety look</h3>
+        <div class="stackbar" id="sent"></div>
+        <div class="key" id="sentkey"></div>
+      </div>
+      <div class="chart">
+        <h3>Agreement with the team's labels</h3>
+        <p class="note">20 comments the team labelled by hand</p>
+        <div id="agree"></div>
+      </div>
+    </div>
+  </div>
+  <p class="note">Numbers from the final run on both deliveries. Data in the case is fictional.</p>
+</div></section>
+
+<section class="skills band" id="skills"><div class="in">
+  <h2>Skills</h2>
+  <div class="cols">
+    <div class="card"><h3>Shown in the project</h3><p>Python, SQL and SQLite schema design, REST APIs, data cleaning, working with a local LLM and prompt testing, unit tests, Git and GitHub, writing docs for non-technical readers.</p></div>
+    <div class="card"><h3>Other skills</h3><p>Java, C, MySQL, React, TypeScript, Power BI, blockchain and smart contracts, digital twins, GIS and geodata, technical writing.</p></div>
+    <div class="card"><h3>Education and experience</h3><ul class="lst"><li><b>M.Sc. Computer Science</b>, IU International University of Applied Sciences, Oct 2024 to Aug 2026</li><li><b>B.Tech Computer Science</b>, IIIT Dharwad, 2020 to 2024</li><li><b>Summer Intern</b>, TalentServe, Jun to Sep 2023</li><li><b>Content Writer</b>, Jun to Jul 2024</li></ul></div>
+  </div>
+</div></section>
+
+<section class="contact band" id="contact"><div class="in">
+  <h2>Contact</h2>
+  <dl>
+    <dt>GitHub</dt><dd><a href="https://github.com/sanjujohn8055">github.com/sanjujohn8055</a></dd>
+    <dt>Email</dt><dd><a href="mailto:johnsanju1538@gmail.com">johnsanju1538@gmail.com</a></dd>
+    <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/sanju-john-aa1319200/">linkedin.com/in/sanju-john-aa1319200</a></dd>
+    <dt>Location</dt><dd>Berlin, Germany</dd>
+  </dl>
+</div></section>
+
+<footer class="band"><div class="in">Built as a plain HTML page, hosted on GitHub Pages. Written with help from Claude Code. Code on <a href="https://github.com/sanjujohn8055">GitHub</a>.</div></footer>
+
+<script>
+{
+  const topics=[["Effect",1182,"#4fc1c6"],["Usage question",759,"#3b4fd8"],["Side effect",491,"#e8452c"],["Price, availability",450,"#8fd3ff"],["Spam",347,"#6c78b0"],["Other",235,"#6c78b0"]];
+  const max=Math.max(...topics.map(t=>t[1]));
+  document.getElementById("topics").innerHTML=topics.map(([n,v,c])=>`<div class="row"><span>${n}</span><div class="tr"><div class="bar" style="width:${v/max*100}%;background:${c}"></div></div><em>${v.toLocaleString("en")}</em></div>`).join("");
+  const sent=[["Positive",1648,"#4fc1c6"],["Neutral",779,"#aab3d9"],["Negative",1037,"#e8452c"]];
+  const tot=sent.reduce((a,s)=>a+s[1],0);
+  document.getElementById("sent").innerHTML=sent.map(([n,v,c])=>`<div style="width:${v/tot*100}%;background:${c}">${Math.round(v/tot*100)}%</div>`).join("");
+  document.getElementById("sentkey").innerHTML=sent.map(([n,v,c])=>`<span><i style="background:${c}"></i>${n} ${v.toLocaleString("en")}</span>`).join("")+`<span><i style="background:#f7e463"></i>Side-effect flag 491 of 3,464</span>`;
+  const agree=[["Side-effect flag",19],["Sentiment",19],["Topic",16],["All three",15]];
+  document.getElementById("agree").innerHTML=agree.map(([n,v])=>`<div class="row"><span>${n}</span><div class="tr"><div class="bar" style="width:${v/20*100}%;background:#f7e463"></div></div><em>${v}/20</em></div>`).join("");
+}
+</script>
+</body>
+</html>
